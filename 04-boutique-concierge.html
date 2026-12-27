@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girls Night Out Vegas — 04 Boutique Concierge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1E9;
+    --surface: #FFFDF9;
+    --sage-bg: #EAEFE9;
+    --ink: #231C18;
+    --muted: #5F544D;
+    --terra: #C15B3E;
+    --terra-dark: #9D442B;
+    --sage: #4B6052;
+    --line: #E4D9CB;
+    --sidebar-w: 268px;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.62;
+    overflow-x: hidden;
+  }
+  .layout { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    padding: 34px 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .brand { text-decoration: none; color: var(--ink); }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin: 0 0 10px;
+    display: block;
+  }
+  .brand-name { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.1; }
+  .side-nav { margin: 28px 0 auto; display: flex; flex-direction: column; gap: 6px; }
+  .side-nav a {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .side-nav a:hover, .side-nav a.active { background: var(--bg); color: var(--ink); font-weight: 600; }
+  .side-cta {
+    display: block;
+    text-align: center;
+    background: var(--terra);
+    color: #FFFDF9;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 16px;
+    border-radius: 999px;
+  }
+  .side-cta:hover { background: var(--terra-dark); }
+  .side-note { font-size: 13px; color: var(--muted); margin: 12px 0 0; line-height: 1.45; }
+
+  .main { min-width: 0; padding: 0 54px 96px; }
+  .container { max-width: 1050px; margin: 0 auto; }
+
+  h1 { font-family: var(--font-display); font-size: 62px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; }
+  h2 { font-family: var(--font-display); font-size: 36px; font-weight: 600; line-height: 1.16; margin: 0 0 12px; }
+  h3 { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.25; margin: 0 0 8px; }
+  p { margin: 0 0 16px; color: var(--muted); }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; gap: 20px; }
+  .search-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 18px;
+    width: 350px;
+  }
+  .search-pill input { border: 0; outline: 0; background: transparent; font-family: var(--font-body); font-size: 15px; color: var(--ink); width: 100%; }
+
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 52px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .btn-terra { display: inline-flex; align-items: center; gap: 8px; background: var(--terra); color: #FFFDF9; font-size: 15px; font-weight: 600; padding: 14px 26px; border-radius: 999px; text-decoration: none; border: 0; cursor: pointer; }
+  .btn-sage { display: inline-flex; align-items: center; gap: 8px; background: var(--sage-bg); color: var(--sage); font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 999px; text-decoration: none; border: 1px solid #C8D6C7; }
+  .concierge-card {
+    background: linear-gradient(150deg, #C15B3E 0%, #8C3D28 60%, #4E271E 100%);
+    color: #FFFDF9;
+    border-radius: 18px;
+    padding: 32px;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .concierge-card p { color: #F9E6DF; }
+
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+  .trust-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .trust-card strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+  .trust-card span { font-size: 13.5px; color: var(--muted); }
+
+  section { padding: 64px 0 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 26px; }
+  .sec-head p { max-width: 470px; margin: 0; }
+
+  .filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-family: var(--font-body); font-size: 14px; font-weight: 500; padding: 8px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+  .pill.is-active, .pill:hover { background: var(--ink); color: #FFFDF9; border-color: var(--ink); }
+
+  .occ-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .occ-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .occ-media {
+    width: 100%;
+    height: 225px;
+    padding: 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #FFFDF9;
+  }
+  .om1 { background: linear-gradient(135deg, #B55239 0%, #6A2B1F 100%); }
+  .om2 { background: linear-gradient(135deg, #4B6052 0%, #26352C 100%); }
+  .om3 { background: linear-gradient(135deg, #9F694B 0%, #523424 100%); }
+  .om4 { background: linear-gradient(135deg, #6A586F 0%, #35293A 100%); }
+  .occ-media svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.2; }
+  .occ-tag { position: relative; align-self: flex-start; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,253,249,0.2); padding: 5px 12px; border-radius: 999px; }
+  .occ-h { position: relative; font-family: var(--font-display); font-size: 31px; font-weight: 600; }
+  .occ-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .occ-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 14px; color: var(--sage); font-weight: 500; }
+  .occ-foot a { color: var(--terra); text-decoration: none; font-weight: 600; }
+
+  .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .soft-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+
+  .tool-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 34px; }
+  .fld { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  .tool-wrap select, .lead-form input, .lead-form select, .lead-form textarea { width: 100%; padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-family: var(--font-body); font-size: 15px; color: var(--ink); }
+  .addon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .addon-opt { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14.5px; cursor: pointer; }
+  .est-panel { background: var(--sage-bg); border: 1px solid #C8D6C7; border-radius: 18px; padding: 28px; }
+  .est-val { font-family: var(--font-display); font-size: 38px; font-weight: 600; color: var(--ink); margin: 6px 0 14px; }
+  .est-row { padding: 12px 0; border-top: 1px solid #C8D6C7; font-size: 15px; color: var(--ink); }
+
+  .partner-card { margin-top: 28px; background: var(--sage-bg); border: 1px solid #C8D6C7; border-radius: 18px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 26px; }
+  .faq-item summary { list-style: none; cursor: pointer; padding: 20px 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+  .faq-item summary::after { content: "+"; color: var(--terra); font-size: 24px; font-weight: 400; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { padding-bottom: 20px; margin: 0; font-size: 16.5px; }
+
+  .lead-box { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 40px; }
+  .lead-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 22px; }
+  .lead-form .full { grid-column: 1 / -1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: 14.5px; cursor: pointer; }
+  .lead-success { display: none; margin-top: 16px; padding: 15px 18px; border-radius: 12px; background: var(--sage-bg); border: 1px solid var(--sage); color: var(--ink); font-size: 15px; }
+
+  .footer { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .footer a { color: var(--ink); text-decoration: none; margin-left: 18px; }
+
+  .spec-fab { position: fixed; right: 24px; bottom: 24px; z-index: 90; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #FFFDF9; border: 0; border-radius: 999px; padding: 11px 18px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 28px rgba(35,28,24,0.25); }
+  .spec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); }
+  .spec-drawer { position: fixed; right: 24px; bottom: 76px; width: 365px; background: #231C18; color: #FFFDF9; border-radius: 16px; padding: 20px 22px; z-index: 95; box-shadow: 0 20px 50px rgba(0,0,0,0.35); display: none; }
+  .spec-drawer.is-open { display: block; }
+  .spec-head { display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .spec-kicker { font-size: 11px; letter-spacing: 0.12em; color: #F0A38B; font-weight: 600; }
+  .spec-title { font-size: 16px; font-weight: 700; }
+  .spec-x { background: transparent; border: 0; color: #FFF; font-size: 22px; cursor: pointer; }
+  .spec-grid { margin: 0; display: grid; gap: 8px; font-size: 13px; }
+  .spec-grid > div { display: flex; justify-content: space-between; gap: 10px; }
+  .spec-grid dt { color: #C7B9B0; }
+  .spec-grid dd { margin: 0; text-align: right; font-weight: 600; }
+  .spec-was { color: #F0A38B; font-size: 11px; font-weight: 400; margin-left: 4px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <a href="#home" class="brand">
+        <span class="eyebrow">Vegas Concierge · 21+</span>
+        <div class="brand-name">Girls Night Out Vegas</div>
+      </a>
+      <nav class="side-nav" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#occasions">Girls’ Night Out</a>
+        <a href="#planner-tool">Plan Your Night</a>
+        <a href="#experiences">Things to Do</a>
+        <a href="#why-vegas">Why Vegas</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div>
+      <a href="#contact" class="side-cta">Start Planning →</a>
+      <p class="side-note">Your girls. Your Vegas. ♡ Warm, personal Las Vegas trip planning.</p>
+    </div>
+  </aside>
+
+  <main class="main" id="home">
+    <div class="container">
+      <div class="topbar">
+        <span class="eyebrow" style="margin:0;">Your Girls. Your Night. Vegas Stories.</span>
+        <div class="search-pill">
+          <span aria-hidden="true">⌕</span>
+          <input id="gno-search" type="search" placeholder="Search occasions, dining, pools, FAQ...">
+        </div>
+      </div>
+
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Girls’ Nights Hit Different in Vegas</span>
+          <h1>Girls’ Night Out Vegas</h1>
+          <p style="font-size:18px; margin-bottom:26px;">Your girls. Your Vegas. ♡ Step away from the everyday and let our planning team coordinate dinner, nightlife, pool days, shows, and rides around your favorite people.</p>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="#contact" class="btn-terra">Start Planning Your Night →</a>
+            <a href="#planner-tool" class="btn-sage">Sample Budget Tool</a>
+          </div>
+        </div>
+        <div class="concierge-card">
+          <span class="eyebrow" style="color:#FAD4C5;">Same Crew · New Stories</span>
+          <h3 style="color:#FFFDF9; font-size:28px; line-height:1.18;">“Your favorite people. A great plan. An unforgettable night.”</h3>
+          <p style="margin:0; font-size:15px;">Birthdays · Bachelorettes · Best Friends · Full Vegas Weekends</p>
+        </div>
+      </header>
+
+      <div class="trust-grid">
+        <div class="trust-card"><strong>Tailored to Your Crew</strong><span>As relaxed or as full as your group wants.</span></div>
+        <div class="trust-card"><strong>Zero Obligation</strong><span>Explore options freely before committing.</span></div>
+        <div class="trust-card"><strong>Email, Text, or Phone</strong><span>You pick how our planners reach out.</span></div>
+        <div class="trust-card"><strong>Day-to-Night Flow</strong><span>Pool days, dinner, rides, and clubs timed smoothly.</span></div>
+      </div>
+
+      <section id="occasions">
+        <div class="sec-head">
+          <div><span class="eyebrow">A Reason to Go Out</span><h2>Celebrations &amp; Vegas Escapes</h2></div>
+          <p>Because some nights deserve your favorite people.</p>
+        </div>
+        <div class="filter-bar">
+          <div class="pills">
+            <button class="pill is-active" data-filter="all" type="button">All Occasions</button>
+            <button class="pill" data-filter="nightlife" type="button">Nightlife</button>
+            <button class="pill" data-filter="celebration" type="button">Birthdays &amp; Bachelorettes</button>
+            <button class="pill" data-filter="weekend" type="button">Girls’ Weekends</button>
+          </div>
+          <span id="filter-count" style="font-size:14px; color:var(--muted);">4 experiences shown</span>
+        </div>
+        <div class="occ-grid">
+          
+          <article class="occ-card" data-category="nightlife">
+            <div class="occ-media om1">
+              <svg viewBox="0 0 500 225" preserveAspectRatio="none">
+                <circle cx="370" cy="110" r="115" fill="none" stroke="#FFFDF9" stroke-width="1"/>
+              </svg>
+              <span class="occ-tag">Signature Night</span>
+              <span class="occ-h">Girls’ Night Out</span>
+            </div>
+            <div class="occ-body">
+              <p style="color:var(--ink); font-weight:600; margin-bottom:6px;">Best friends, dressed up, ready for the Strip.</p>
+              <p>Bring your favorite people together for dinner, cocktails, VIP club entry, and a seamless Las Vegas night built around your crew.</p>
+              <div class="occ-foot"><span>Dinner · Cocktails · Nightlife</span><a href="#contact">Plan this →</a></div>
+            </div>
+          </article>
+          <article class="occ-card" data-category="celebration">
+            <div class="occ-media om2">
+              <svg viewBox="0 0 500 225" preserveAspectRatio="none">
+                <circle cx="305" cy="110" r="115" fill="none" stroke="#FFFDF9" stroke-width="1"/>
+              </svg>
+              <span class="occ-tag">Milestone Celebration</span>
+              <span class="occ-h">Birthday Nights</span>
+            </div>
+            <div class="occ-body">
+              <p style="color:var(--ink); font-weight:600; margin-bottom:6px;">Make her Vegas birthday the one everyone retells.</p>
+              <p>From celebratory group dinners to party buses and priority nightlife access, coordinate every stop without the group-chat chaos.</p>
+              <div class="occ-foot"><span>VIP Dinner · Party Bus · Clubs</span><a href="#contact">Plan this →</a></div>
+            </div>
+          </article>
+          <article class="occ-card" data-category="celebration">
+            <div class="occ-media om3">
+              <svg viewBox="0 0 500 225" preserveAspectRatio="none">
+                <circle cx="240" cy="110" r="115" fill="none" stroke="#FFFDF9" stroke-width="1"/>
+              </svg>
+              <span class="occ-tag">Bride Squad</span>
+              <span class="occ-h">Bachelorette Nights</span>
+            </div>
+            <div class="occ-body">
+              <p style="color:var(--ink); font-weight:600; margin-bottom:6px;">Pool days, headline shows, and unforgettable nights.</p>
+              <p>Design a balanced bachelorette itinerary pairing daytime cabanas, memorable dining, and high-energy Vegas nightlife for the whole bride crew.</p>
+              <div class="occ-foot"><span>Pool Day · Shows · Nightlife</span><a href="#contact">Plan this →</a></div>
+            </div>
+          </article>
+          <article class="occ-card" data-category="weekend">
+            <div class="occ-media om4">
+              <svg viewBox="0 0 500 225" preserveAspectRatio="none">
+                <circle cx="175" cy="110" r="115" fill="none" stroke="#FFFDF9" stroke-width="1"/>
+              </svg>
+              <span class="occ-tag">Full Escape</span>
+              <span class="occ-h">Girls’ Weekends</span>
+            </div>
+            <div class="occ-body">
+              <p style="color:var(--ink); font-weight:600; margin-bottom:6px;">A little escape. A bigger Vegas story.</p>
+              <p>Turn Friday through Sunday into an effortless weekend combining daytime experiences, great restaurants, and iconic Strip nights.</p>
+              <div class="occ-foot"><span>Multi-Day · Dining · Experiences</span><a href="#contact">Plan this →</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experiences">
+        <div class="sec-head"><div><span class="eyebrow">A Simple Plan for an Epic Girls’ Night</span><h2>How Your Night Comes Together</h2></div></div>
+        <div class="tri">
+          <div class="soft-card"><span class="eyebrow">01 · Pick Your Girls</span><h3>Your Girls. Bigger Nights.</h3><p>Dress up, head out, and make your next Vegas night one worth talking about.</p></div>
+          <div class="soft-card"><span class="eyebrow">02 · Make a Plan</span><h3>Great Food. Best Company.</h3><p>Make dinner part of the night, with good food and your favorite people.</p></div>
+          <div class="soft-card"><span class="eyebrow">03 · Own the Night</span><h3>More Fun Together.</h3><p>Pool days, shows, party buses, and Vegas experiences made for your group.</p></div>
+        </div>
+        <div class="partner-card">
+          <div>
+            <span class="eyebrow" style="color:var(--sage);">Featured Las Vegas Partner · Sponsored</span>
+            <h3>Nocturnal Tours — Hosted Party Buses &amp; Club Crawls</h3>
+            <p style="margin:0;">Ride together down the Strip with VIP entry and zero rideshare coordination headaches.</p>
+          </div>
+          <a href="#contact" class="btn-terra" style="white-space:nowrap;">Add to Inquiry →</a>
+        </div>
+      </section>
+
+      <section id="planner-tool">
+        <div class="sec-head"><div><span class="eyebrow">Interactive Planning Tool</span><h2>Estimate Your Group’s Night</h2></div></div>
+        <div class="tool-wrap">
+          <div style="display:grid; gap:18px;">
+            <div>
+              <div class="fld"><span>Group Size</span><span id="est-size-val">6 guests</span></div>
+              <input id="est-size" type="range" min="2" max="20" value="6" style="width:100%; accent-color:var(--terra);">
+            </div>
+            <div>
+              <label class="fld" for="est-occasion">Occasion</label>
+              <select id="est-occasion"><option>Girls’ night out</option><option>Birthday night</option><option>Bachelorette night</option><option>Girls’ weekend</option></select>
+            </div>
+            <div>
+              <div class="fld"><span>Wishlist Items</span></div>
+              <div class="addon-grid">
+                <label class="addon-opt"><input class="est-addon" type="checkbox" checked data-pp="85" data-label="Dining"> Dining (~$85)</label>
+                <label class="addon-opt"><input class="est-addon" type="checkbox" checked data-pp="65" data-label="Nightlife"> Nightlife (~$65)</label>
+                <label class="addon-opt"><input class="est-addon" type="checkbox" data-pp="55" data-label="Party Bus"> Party Bus (~$55)</label>
+                <label class="addon-opt"><input class="est-addon" type="checkbox" data-pp="75" data-label="Pool Day"> Pool Day (~$75)</label>
+                <label class="addon-opt"><input class="est-addon" type="checkbox" data-pp="95" data-label="Shows"> Shows (~$95)</label>
+              </div>
+            </div>
+          </div>
+          <div class="est-panel">
+            <span class="eyebrow" style="color:var(--sage);">Sample Per-Person Range</span>
+            <div class="est-val" id="est-per-person">$128 – $173</div>
+            <div class="est-row">Estimated Group Total: <strong id="est-total">$768 – $1,038</strong></div>
+            <div class="est-row" id="est-summary">Girls’ night out for 6 · Dining, Nightlife</div>
+            <p style="font-size:13px; margin:12px 0 0;">Sample planning ballpark only. Final availability and pricing depend on your dates and venues.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-vegas">
+        <div class="sec-head"><div><span class="eyebrow">Why a Girls’ Night in Vegas?</span><h2>A Little Escape. A Bigger Story.</h2></div><p>Always our kind of night.</p></div>
+        <div class="tri">
+          <div class="soft-card"><h3>Make Time for Your People</h3><p>Step away from the everyday and spend a night catching up, laughing harder, and enjoying each other.</p></div>
+          <div class="soft-card"><h3>Turn Plans Into Memories</h3><p>Dinner, dancing, a show, or a full Vegas weekend—build the experience around your group.</p></div>
+          <div class="soft-card"><h3>Have a Story Worth Retelling</h3><p>The best nights live on in the photos, the group chat, and the plans to do it all again.</p></div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="sec-head"><div><span class="eyebrow">Every Group Is Different. Start Here.</span><h2>Frequently Asked Questions</h2></div></div>
+        <div class="faq-list">
+          
+          <details class="faq-item" open>
+            <summary>What can we plan for a girls’ night in Vegas?</summary>
+            <p>Start with your group’s interests: dinner, nightlife, a show, a party bus, or a combination. Use the planning form to put your ideas together.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you help with a birthday or bachelorette night?</summary>
+            <p>Choose Birthday Night or Bachelorette Night in the planner, then add your date, group size, and what you have in mind.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can we combine dinner and nightlife?</summary>
+            <p>Yes—select both in your plan. Include your preferred timing so dinner and the rest of your night can fit together.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are there daytime options too?</summary>
+            <p>Pool days, daytime experiences, and a full girls’ weekend can all be included in your plan. Availability depends on your dates and chosen experience.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How far ahead should we start planning?</summary>
+            <p>Start once you know your dates and approximate group size. Planning earlier gives you more time to coordinate everyone and explore your options.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can we put together a custom night for our group?</summary>
+            <p>Use the planner to combine your interests and add any special requests. Your plan can be as relaxed or as full as your group wants.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="lead-box">
+          <span class="eyebrow">Your Girls. A Bolder Night Out.</span>
+          <h2>Start Planning Your Vegas Girls’ Night</h2>
+          <p>Submit your details to our planning team. Sending an inquiry is complimentary with no obligation.</p>
+          <form id="gno-lead-form" class="lead-form">
+            <div><label class="fld" for="lead-occasion">Occasion</label><select id="lead-occasion"><option>Girls’ night out</option><option>Birthday night</option><option>Bachelorette night</option><option>Girls’ weekend</option></select></div>
+            <div><label class="fld" for="lead-date">Date</label><input id="lead-date" type="date" required></div>
+            <div><label class="fld" for="lead-size">Group Size</label><input id="lead-size" type="number" min="2" max="50" value="6" required></div>
+            <div><label class="fld" for="lead-name">Your Name</label><input id="lead-name" type="text" placeholder="Your name" required></div>
+            <div class="full">
+              <div class="fld"><span>Interests</span></div>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" checked> Nightlife</label>
+                <label class="chip"><input type="checkbox" checked> Dining</label>
+                <label class="chip"><input type="checkbox"> Experiences</label>
+                <label class="chip"><input type="checkbox"> Party bus</label>
+                <label class="chip"><input type="checkbox"> Pool day</label>
+                <label class="chip"><input type="checkbox"> Shows</label>
+              </div>
+            </div>
+            <div><label class="fld" for="lead-method">Preferred Contact</label><select id="lead-method"><option>Email</option><option>Text</option><option>Phone</option></select></div>
+            <div><label class="fld" for="lead-contact">Contact Details</label><input id="lead-contact" type="text" placeholder="Email or phone" required></div>
+            <div class="full"><label class="fld" for="lead-notes">Anything Else?</label><textarea id="lead-notes" rows="3" placeholder="Tell us your preferred timing, vibe, or special requests..."></textarea></div>
+            <div class="full"><button class="btn-terra" type="submit">Send My Concierge Request →</button><div id="lead-success" class="lead-success" role="status"></div></div>
+          </form>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 GirlsNightOutVegas.com · All Rights Reserved</span>
+        <div><a href="#home">Privacy</a><a href="#home">Terms</a><a href="#home">Back to top ↑</a></div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+  <button id="spec-toggle" class="spec-fab" type="button" aria-expanded="false" aria-controls="spec-panel">
+    <span class="spec-dot"></span> Type Scale Spec
+  </button>
+  <aside id="spec-panel" class="spec-drawer" aria-label="Type Scale Inspector">
+    <div class="spec-head">
+      <div>
+        <div class="spec-kicker">TYPE SCALE INSPECTOR</div>
+        <div class="spec-title">04 · Boutique Concierge</div>
+      </div>
+      <button id="spec-close" class="spec-x" type="button" aria-label="Close inspector">×</button>
+    </div>
+    <dl class="spec-grid">
+      <div><dt>Modular Ratio</dt><dd>1.250 (Major Third)</dd></div>
+      <div><dt>Display Font</dt><dd>Fraunces (600/700 Soft Serif)</dd></div>
+      <div><dt>Body / UI Font</dt><dd>Outfit (400/500/600)</dd></div>
+      <div><dt>Hero H1</dt><dd>62px / 1.08 (600) <span class="spec-was">was 154px</span></dd></div>
+      <div><dt>Sidebar Nav</dt><dd>15px / 1.45 (500) <span class="spec-was">was 10.4px</span></dd></div>
+      <div><dt>Section H2</dt><dd>36px / 1.16 (600)</dd></div>
+      <div><dt>Card / Step H3</dt><dd>23px / 1.25 (600)</dd></div>
+      <div><dt>Body Copy</dt><dd>17px / 1.62 (400)</dd></div>
+      <div><dt>Labels / Eyebrows</dt><dd>13px / 1.3 (600, +0.09em) <span class="spec-was">was 10–11.5px</span></dd></div>
+      <div><dt>FAQ Summary</dt><dd>18px / 1.4 (600) <span class="spec-was">was 13.2px</span></dd></div>
+      <div><dt>Occasion Card Media</dt><dd>~380–510px wide (2-col hospitality) <span class="spec-was">was 142px</span></dd></div>
+    </dl>
+  </aside>
+
+<script>
+(function() {
+  // 1. Category pills & live search
+  const searchInput = document.getElementById('gno-search');
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  const filterCards = document.querySelectorAll('[data-category]');
+  const faqItems = document.querySelectorAll('.faq-item');
+  const countEl = document.getElementById('filter-count');
+  let activeCat = 'all';
+
+  function applyFilters() {
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let visible = 0;
+    filterCards.forEach(card => {
+      const cat = card.getAttribute('data-category') || '';
+      const text = card.textContent.toLowerCase();
+      const matchCat = activeCat === 'all' || cat.includes(activeCat);
+      const matchQ = !q || text.includes(q);
+      const show = matchCat && matchQ;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    faqItems.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = (!q || text.includes(q)) ? '' : 'none';
+    });
+    if (countEl) {
+      countEl.textContent = visible + ' experience' + (visible === 1 ? '' : 's') + ' shown';
+    }
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.getAttribute('data-filter') || 'all';
+      filterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      applyFilters();
+    });
+  });
+  if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+  // 2. Interactive Group Night Planner / Sample Estimator
+  const sizeInput = document.getElementById('est-size');
+  const sizeVal = document.getElementById('est-size-val');
+  const occSelect = document.getElementById('est-occasion');
+  const checks = document.querySelectorAll('.est-addon');
+  const perPersonEl = document.getElementById('est-per-person');
+  const totalEl = document.getElementById('est-total');
+  const summaryEl = document.getElementById('est-summary');
+
+  function calcEstimate() {
+    if (!sizeInput || !perPersonEl || !totalEl) return;
+    const guests = parseInt(sizeInput.value, 10) || 6;
+    if (sizeVal) sizeVal.textContent = guests + ' guests';
+    let perPerson = 0;
+    const picked = [];
+    checks.forEach(ch => {
+      if (ch.checked) {
+        perPerson += parseInt(ch.getAttribute('data-pp') || '0', 10);
+        picked.push(ch.getAttribute('data-label'));
+      }
+    });
+    const occMult = occSelect && occSelect.value === 'Girls’ weekend' ? 1.45 : 1;
+    const ppLow = Math.round(perPerson * occMult * 0.85);
+    const ppHigh = Math.round(perPerson * occMult * 1.15);
+    const totLow = ppLow * guests;
+    const totHigh = ppHigh * guests;
+    perPersonEl.textContent = perPerson ? ('$' + ppLow + ' – $' + ppHigh) : '$0';
+    totalEl.textContent = perPerson ? ('$' + totLow.toLocaleString() + ' – $' + totHigh.toLocaleString()) : '$0';
+    if (summaryEl) {
+      summaryEl.textContent = picked.length
+        ? (occSelect ? occSelect.value : 'Girls’ night out') + ' for ' + guests + ' · ' + picked.join(', ')
+        : 'Select at least one experience above to build your sample estimate.';
+    }
+  }
+  if (sizeInput) sizeInput.addEventListener('input', calcEstimate);
+  if (occSelect) occSelect.addEventListener('change', calcEstimate);
+  checks.forEach(ch => ch.addEventListener('change', calcEstimate));
+  calcEstimate();
+
+  // 3. Lead Form confirmation state
+  const leadForm = document.getElementById('gno-lead-form');
+  const leadSuccess = document.getElementById('lead-success');
+  if (leadForm && leadSuccess) {
+    leadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('lead-name')?.value || 'your crew').trim();
+      const occ = document.getElementById('lead-occasion')?.value || 'Girls’ night out';
+      const method = document.getElementById('lead-method')?.value || 'Email';
+      leadSuccess.innerHTML = '<strong>Plan request received (sample preview).</strong> Thank you, ' + name.replace(/</g,'&lt;') + ' — your <em>' + occ + '</em> inquiry is ready for our Las Vegas planning team via ' + method + '.';
+      leadSuccess.style.display = 'block';
+    });
+  }
+
+  // 4. Built-in Type Scale Spec Inspector
+  const specToggle = document.getElementById('spec-toggle');
+  const specPanel = document.getElementById('spec-panel');
+  const specClose = document.getElementById('spec-close');
+  if (specToggle && specPanel) {
+    specToggle.addEventListener('click', () => {
+      const open = specPanel.classList.toggle('is-open');
+      specToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (specClose) specClose.addEventListener('click', () => {
+      specPanel.classList.remove('is-open');
+      specToggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+})();
+</script>
+</body>
+</html>
